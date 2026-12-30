@@ -117,3 +117,52 @@ p {
     letter-spacing: 1px;
     color: var(--texto)
 }
+/* NUESTRA HISTORIA*/
+.nuestra-historia{
+    background: var(--crema);
+    text-align: center;
+    padding: 80px 25px;
+    max-width: 750px;
+    margin: 0 auto;
+}
+
+.subtitulo{
+    font-size: 0.75rem;
+    letter-spacing: 4px;
+    color: var(--dorado);
+    margin-bottom: 20px;
+    font-style: normal;
+}
+
+.nuestra-historia h2 {
+    font-size: 2rem;
+    font-weight: normal;
+    color: #9C8050;
+    margin-bottom: 35px;
+}
+
+.foto-pareja {
+    width: 100%;
+    max-width: 420px;
+    height: 350px;
+    margin: 0 auto 35px;
+    background: #EDE3CE;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.foto-pareja p {
+    font-size: 1rem;
+    color: #9C8050;
+}
+
+.historia-texto {
+    max-width: 480px;
+    margin: 0 auto;
+    font-size: 1.1rem;
+    line-height: 2;
+    font-style: italic;
+    color: var(--texto);
+}
