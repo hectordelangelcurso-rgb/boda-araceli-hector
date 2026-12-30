@@ -1,5 +1,15 @@
 
-/* COLORES Y ESTILO GENERAL */
+/* PALETA DE COLORES */
+
+:root {
+    --crema: #F8F3E8;
+    --blanco: #FFFDF7;
+    --dorado: #B39A69;
+    --dorado-claro: #E5D5B5;
+    --texto: #625744;
+}
+
+/* ESTILO GENERAL */
 
 * {
     margin: 0;
@@ -8,8 +18,8 @@
 }
 
 body {
-    background-color: #F8F3E8;
-    color: #625744;
+    background: var(--crema);
+    color: var(--texto);
     font-family: Georgia, serif;
     min-height: 100vh;
 }
@@ -19,31 +29,91 @@ body {
 main {
     min-height: 100vh;
     display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 22px;
+}
+
+.portada {
+    width: 100%;
+    min-height: calc(100vh - 44px);
+    background: var(--blanco);
+    border: 1px solid var(--dorado-claro);
+    outline: 1px solid var(--dorado-claro);
+    outline-offset: -10px;
+
+    display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
     text-align: center;
-    padding: 30px;
-    background: #FFFDF7;
-    border: 12px solid #EDE0BE;
+
+    padding: 35px 20px;
+    animation: aparecer 1.5s ease;
 }
+
+/* MONOGRAMA */
+
+.monograma {
+    color: var(--dorado);
+    font-size: 1.5rem;
+    letter-spacing: 5px;
+    margin-bottom: 45px;
+}
+
+/* NOMBRES */
 
 h1 {
     font-size: clamp(2.2rem, 8vw, 4rem);
     font-weight: normal;
     color: #9C8050;
+    margin-bottom: 30px;
+}
+
+/* FECHA */
+
+h2 {
+    font-size: 1rem;
+    font-weight: normal;
+    letter-spacing: 3px;
+    color: var(--texto);
     margin-bottom: 25px;
 }
 
-h2 {
-    font-size: 1.2rem;
-    font-weight: normal;
-    letter-spacing: 3px;
-    margin-bottom: 20px;
-}
+/* MENSAJE */
 
 p {
-    font-size: 1.5rem;
+    font-size: 1.4rem;
     font-style: italic;
-    color: #B39A69;
+    color: var(--dorado);
+}
+
+/* ANIMACIÓN */
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+/* CUENTA REGRESIVA*/
+.cuenta-regresiva{
+    margin-top: 45px;
+    padding-top: 25px;
+    border-top: 1px solid var(--dorado-claro);
+    width: 100%;
+    max-width: 380px;
+}
+
+#contador {
+    font-size: 0.95rem;
+    font-style: normal;
+    line-height: 2;
+    letter-spacing: 1px;
+    color: var(--texto)
 }
