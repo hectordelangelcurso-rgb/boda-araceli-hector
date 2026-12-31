@@ -34,7 +34,7 @@ main {
 
 .portada {
     width: 100%;
-    min-height: calc(100vh - 44px);
+    min-height: 85vh;
     background: var(--blanco);
     border: 1px solid var(--dorado-claro);
     outline: 1px solid var(--dorado-claro);
