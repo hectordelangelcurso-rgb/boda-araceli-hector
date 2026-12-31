@@ -245,3 +245,30 @@ p {
     margin-top: 35px;
     padding-top: 45px;
 }
+
+/* ESTRUCTURA VERTICAL DE LA INVITACIÓN */
+
+main {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    padding: 0;
+}
+
+main > section {
+    display: block;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+}
+
+.portada {
+    min-height: 85vh;
+}
+
+.nuestra-historia,
+.detalles-boda {
+    width: 100%;
+    max-width: none;
+}
