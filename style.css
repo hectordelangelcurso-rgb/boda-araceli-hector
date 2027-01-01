@@ -399,3 +399,27 @@ main > section {
     margin-top: 15px;
     color: #625744;
 }
+
+.opciones-rsvp {
+    margin-top: 25px;
+    text-align: center;
+}
+
+.opciones-rsvp p {
+    color: #625744;
+    margin-bottom: 15px;
+    line-height: 1.6;
+}
+
+.opciones-rsvp button {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    margin-top: 12px;
+    background: #F5E8C8;
+    color: #80663D;
+    border: 1px solid #B39A69;
+    border-radius: 30px;
+    font-size: 1rem;
+    cursor: pointer;
+}

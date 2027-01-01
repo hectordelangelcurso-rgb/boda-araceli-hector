@@ -29,9 +29,11 @@ setInterval(actualizarCuenta, 1000);
 // CONEXIÓN CON GOOGLE SHEETS
 
 const URL_SCRIPT = "https://script.google.com/macros/s/AKfycbwmwIqfI4uOyG_VkXmmDcrXUq58CWKTKxR2gasS-Z3LNAuxPdl0JMN65R0bBDfDrOn4/exec";
+
 const botonVerificar = document.getElementById("verificarPase");
 const codigoPase = document.getElementById("codigoPase");
 const mensajePase = document.getElementById("mensajePase");
+const opcionesConfirmacion = document.getElementById("opcionesConfirmacion");
 
 function consultarInvitado(codigo) {
     return new Promise((resolve, reject) => {
@@ -76,7 +78,20 @@ botonVerificar.addEventListener("click", async function() {
                 "¡Bienvenido/a, " + datos.invitado +
                 "! Tienes " + datos.asignados +
                 " lugares asignados.";
-        } else {
+                mostrarOpciones(datos);
+                    document.getElementById("asistenciaSi").addEventListener("click", function() {
+        opcionesConfirmacion.innerHTML = `
+            <p>¡Qué alegría que nos acompañes!</p>
+            <p>Pronto podrás indicar cuántas personas asistirán.</p>
+        `;
+    });
+
+    document.getElementById("asistenciaNo").addEventListener("click", function() {
+        opcionesConfirmacion.innerHTML = `
+            <p>Gracias por avisarnos. ¡Te mandamos un abrazo!</p>
+        `;
+    });
+            } else {
             mensajePase.textContent = datos.mensaje;
         }
 
@@ -85,3 +100,20 @@ botonVerificar.addEventListener("click", async function() {
             "No pudimos consultar tu invitación. Inténtalo nuevamente.";
     }
 });
+
+function mostrarOpciones(datos) {
+    opcionesConfirmacion.innerHTML = `
+        <div class="opciones-rsvp">
+            <p>Hola, ${datos.invitado}.</p>
+            <p>¿Nos acompañarás en este día especial?</p>
+
+            <button id="asistenciaSi">
+                Sí, asistiremos
+            </button>
+
+            <button id="asistenciaNo">
+                No podremos asistir
+            </button>
+        </div>
+    `;
+}
