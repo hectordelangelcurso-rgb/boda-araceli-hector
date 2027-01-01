@@ -272,6 +272,7 @@ main > section {
     width: 100%;
     max-width: none;
 }
+
 /* MEJORA DE LOS MAPAS */
 
 .croquis {
@@ -298,4 +299,38 @@ main > section {
         height: 250px;
         border-radius: 8px;
     }
+}
+
+/* NOMBRES DE LOS LUGARES */
+
+.lugar {
+    font-size: 1.25rem;
+    font-weight: bold;
+    font-style: normal;
+    color: #9C8050;
+    margin: 15px auto;
+    line-height: 1.5;
+}
+
+/* BOTONES DE UBICACIÓN MEJORADOS */
+
+.boton-mapa {
+    display: inline-block;
+    background: #F5E8C8;
+    color: #80663D;
+    border: 1px solid #B39A69;
+    padding: 14px 32px;
+    border-radius: 30px;
+    font-size: 1rem;
+    font-style: normal;
+    letter-spacing: 1px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.boton-mapa:hover {
+    background: #B39A69;
+    color: #FFFFFF;
+    transform: translateY(-3px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
