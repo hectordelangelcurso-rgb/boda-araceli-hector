@@ -81,9 +81,29 @@ botonVerificar.addEventListener("click", async function() {
                 mostrarOpciones(datos);
                     document.getElementById("asistenciaSi").addEventListener("click", function() {
         opcionesConfirmacion.innerHTML = `
-            <p>¡Qué alegría que nos acompañes!</p>
-            <p>Pronto podrás indicar cuántas personas asistirán.</p>
-        `;
+    <p>¡Qué alegría que nos acompañes!</p>
+
+    <label for="cantidadPersonas">
+        ¿Cuántas personas asistirán?
+    </label>
+
+    <select id="cantidadPersonas">
+        ${Array.from(
+            { length: datos.asignados },
+            (_, i) => `<option value="${i + 1}">${i + 1}</option>`
+        ).join("")}
+    </select>
+
+    <button id="guardarAsistencia">
+        Confirmar asistencia
+    </button>
+`;
+document.getElementById("guardarAsistencia").addEventListener("click", function() {
+    const lugares = document.getElementById("cantidadPersonas").value;
+
+    mensajePase.textContent =
+        "Has seleccionado " + lugares + " lugar(es).";
+});
     });
 
     document.getElementById("asistenciaNo").addEventListener("click", function() {
