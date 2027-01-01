@@ -25,3 +25,63 @@ function actualizarCuenta() {
 // ACTUALIZAR CADA SEGUNDO
 actualizarCuenta();
 setInterval(actualizarCuenta, 1000);
+
+// CONEXIÓN CON GOOGLE SHEETS
+
+const URL_SCRIPT = "https://script.google.com/macros/s/AKfycbwmwIqfI4uOyG_VkXmmDcrXUq58CWKTKxR2gasS-Z3LNAuxPdl0JMN65R0bBDfDrOn4/exec";
+const botonVerificar = document.getElementById("verificarPase");
+const codigoPase = document.getElementById("codigoPase");
+const mensajePase = document.getElementById("mensajePase");
+
+function consultarInvitado(codigo) {
+    return new Promise((resolve, reject) => {
+        const callback = "respuesta_" + Date.now();
+        const script = document.createElement("script");
+
+        window[callback] = function(datos) {
+            resolve(datos);
+            delete window[callback];
+            script.remove();
+        };
+
+        script.onerror = function() {
+            reject(new Error("Error de conexión"));
+            delete window[callback];
+            script.remove();
+        };
+
+        script.src = URL_SCRIPT +
+            "?accion=verificar&codigo=" +
+            encodeURIComponent(codigo) +
+            "&callback=" + callback;
+
+        document.body.appendChild(script);
+    });
+}
+
+botonVerificar.addEventListener("click", async function() {
+    const codigo = codigoPase.value.trim().toUpperCase();
+
+    if (codigo === "") {
+        mensajePase.textContent = "Ingresa tu código de invitación.";
+        return;
+    }
+
+    mensajePase.textContent = "Buscando tu invitación...";
+        try {
+        const datos = await consultarInvitado(codigo);
+
+        if (datos.valido) {
+            mensajePase.textContent =
+                "¡Bienvenido/a, " + datos.invitado +
+                "! Tienes " + datos.asignados +
+                " lugares asignados.";
+        } else {
+            mensajePase.textContent = datos.mensaje;
+        }
+
+    } catch (error) {
+        mensajePase.textContent =
+            "No pudimos consultar tu invitación. Inténtalo nuevamente.";
+    }
+});
