@@ -334,3 +334,68 @@ main > section {
     transform: translateY(-3px);
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
+
+/* CONFIRMACIÓN DE ASISTENCIA */
+
+.confirmacion {
+    background: #F8F3E8;
+    text-align: center;
+    padding: 80px 25px;
+}
+
+.confirmacion h2 {
+    font-size: 2rem;
+    color: #9C8050;
+    margin-bottom: 25px;
+}
+
+.mensaje-rsvp {
+    font-size: 1.1rem;
+    color: #625744;
+    line-height: 1.8;
+    max-width: 450px;
+    margin: 0 auto 30px;
+}
+
+.formulario-pase {
+    background: #FFFDF7;
+    border: 1px solid #E5D5B5;
+    border-radius: 15px;
+    padding: 30px 20px;
+    max-width: 420px;
+    margin: 0 auto;
+}
+
+.formulario-pase label {
+    display: block;
+    color: #625744;
+    margin-bottom: 12px;
+}
+
+#codigoPase {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #B39A69;
+    border-radius: 8px;
+    background: #FFFDF7;
+    color: #625744;
+    font-size: 1rem;
+    text-align: center;
+}
+
+#verificarPase {
+    margin-top: 20px;
+    padding: 14px 30px;
+    background: #F5E8C8;
+    color: #80663D;
+    border: 1px solid #B39A69;
+    border-radius: 30px;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+#mensajePase {
+    font-size: 1rem;
+    margin-top: 15px;
+    color: #625744;
+}
