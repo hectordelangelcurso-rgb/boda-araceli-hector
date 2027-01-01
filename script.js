@@ -96,6 +96,20 @@ function guardarEnHoja(codigo, asistencia, lugares) {
 // MOSTRAR OPCIONES DE ASISTENCIA
 
 function mostrarOpciones(datos, codigo) {
+    if (datos.asistencia === "Sí") {
+    opcionesConfirmacion.innerHTML = `
+        <p>¡Tu asistencia ya está confirmada!</p>
+        <p>Lugares confirmados: ${datos.confirmados}</p>
+    `;
+    return;
+}
+
+if (datos.asistencia === "No") {
+    opcionesConfirmacion.innerHTML = `
+        <p>Ya registramos que no podrás asistir.</p>
+    `;
+    return;
+}
     opcionesConfirmacion.innerHTML = `
         <div class="opciones-rsvp">
             <p>Hola, ${datos.invitado}.</p>
