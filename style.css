@@ -272,3 +272,30 @@ main > section {
     width: 100%;
     max-width: none;
 }
+/* MEJORA DE LOS MAPAS */
+
+.croquis {
+    width: 100%;
+    max-width: 650px;
+    height: 320px;
+    margin: 25px auto;
+    padding: 0;
+    border: 1px solid var(--dorado-claro);
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--blanco);
+}
+
+.croquis iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+@media (max-width: 600px) {
+    .croquis {
+        height: 250px;
+        border-radius: 8px;
+    }
+}
