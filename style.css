@@ -436,3 +436,26 @@ main > section {
     font-size: 1rem;
     text-align: center;
 }
+
+/* MENSAJE DE CONFIRMACIÓN */
+
+.opciones-rsvp {
+    margin-top: 25px;
+    padding: 25px 20px;
+    background: #F8F3E8;
+    border: 1px solid #E5D5B5;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.opciones-rsvp p {
+    color: #625744;
+    font-size: 1rem;
+    line-height: 1.8;
+    margin-bottom: 15px;
+}
+
+.opciones-rsvp p strong {
+    color: #9C8050;
+    font-weight: bold;
+}
